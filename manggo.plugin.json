@@ -1,0 +1,319 @@
+{
+  "manifestVersion": 1,
+  "id": "com.pylogmon.manggo.ai-chat",
+  "name": "AI 聊天助手",
+  "version": "1.0.0",
+  "description": "通过应用链接或程序参数，将选中文字带到 AI 桌面客户端。",
+  "author": "Pylogmon",
+  "homepage": "https://github.com/Pylogmon/manggo-plugin-ai-chat",
+  "updateUrl": "https://github.com/Pylogmon/manggo-plugin-ai-chat/releases/latest/download/update.json",
+  "icon": "icon.png",
+  "requires": {
+    "capabilities": [
+      "desktop.openURI",
+      "desktop.launch"
+    ],
+    "platforms": [
+      "darwin",
+      "windows",
+      "linux"
+    ]
+  },
+  "runtime": {
+    "kind": "moejs",
+    "api": "manggo.plugin.v1",
+    "main": "main.js"
+  },
+  "services": [
+    {
+      "id": "claude-desktop",
+      "kind": "action",
+      "displayName": "Claude Desktop",
+      "iconName": "chat_bubble",
+      "entry": "openClaudeDesktop",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "chatwise",
+      "kind": "action",
+      "displayName": "ChatWise",
+      "iconName": "chat_bubble",
+      "entry": "openChatwise",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        },
+        {
+          "key": "model",
+          "label": "模型 ID（可选）",
+          "control": "text",
+          "default": "",
+          "description": "",
+          "required": false
+        },
+        {
+          "key": "assistant",
+          "label": "助手 ID（可选）",
+          "control": "text",
+          "default": "",
+          "description": "",
+          "required": false
+        },
+        {
+          "key": "promptId",
+          "label": "ChatWise 预设提示词 ID（可选）",
+          "control": "text",
+          "default": "",
+          "description": "",
+          "required": false
+        },
+        {
+          "key": "instruction",
+          "label": "系统提示词（可选）",
+          "control": "textarea",
+          "default": "",
+          "description": "传入 ChatWise 的 instruction 参数。",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "boltai",
+      "kind": "action",
+      "displayName": "BoltAI",
+      "iconName": "chat_bubble",
+      "entry": "openBoltai",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        },
+        {
+          "key": "autoSend",
+          "label": "自动发送",
+          "control": "boolean",
+          "default": false,
+          "description": "打开链接后可能立即发送并产生费用；默认关闭。",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "deepchat",
+      "kind": "action",
+      "displayName": "DeepChat",
+      "iconName": "chat_bubble",
+      "entry": "openDeepchat",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        },
+        {
+          "key": "model",
+          "label": "模型 ID（可选）",
+          "control": "text",
+          "default": "",
+          "description": "",
+          "required": false
+        },
+        {
+          "key": "system",
+          "label": "系统提示词（可选）",
+          "control": "textarea",
+          "default": "",
+          "description": "传入 DeepChat 的 system 参数。",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "kind": "action",
+      "displayName": "Codex",
+      "iconName": "chat_bubble",
+      "entry": "openCodex",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "custom-deeplink",
+      "kind": "action",
+      "displayName": "自定义 Deep Link",
+      "iconName": "chat_bubble",
+      "entry": "openCustomDeeplink",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.openURI"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        },
+        {
+          "key": "uriTemplate",
+          "label": "Deep Link 模板",
+          "control": "text",
+          "default": "",
+          "description": "例如 chatwise://chat?input={prompt}；{prompt} 自动 URL 编码。",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "custom-program",
+      "kind": "action",
+      "displayName": "自定义程序路径＋参数",
+      "iconName": "chat_bubble",
+      "entry": "openCustomProgram",
+      "precheck": "hasText",
+      "enabledByDefault": false,
+      "permissions": [
+        "desktop.launch"
+      ],
+      "config": [
+        {
+          "key": "promptTemplate",
+          "label": "提示词模板",
+          "control": "textarea",
+          "default": "{text}",
+          "description": "用 {text} 表示选中文字，可重复使用。",
+          "required": true
+        },
+        {
+          "key": "copyBackup",
+          "label": "同时复制提示词",
+          "control": "boolean",
+          "default": false,
+          "description": "调用前覆盖系统剪贴板，便于手动粘贴。",
+          "required": false
+        },
+        {
+          "key": "applicationPath",
+          "label": "程序绝对路径",
+          "control": "text",
+          "default": "",
+          "description": "Windows EXE / macOS .app / Linux 可执行程序。",
+          "required": true
+        },
+        {
+          "key": "argumentsJson",
+          "label": "参数 JSON 数组",
+          "control": "textarea",
+          "default": "[\"{prompt}\"]",
+          "description": "每个数组元素是一个参数；{prompt} 替换为原始提示词，不经 Shell。",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

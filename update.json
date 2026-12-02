@@ -1,0 +1,21 @@
+{
+  "id": "com.pylogmon.manggo.ai-chat",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "url": "https://github.com/Pylogmon/manggo-plugin-ai-chat/releases/download/v1.0.0/manggo-plugin-ai-chat.mplugin",
+      "sha256": "ea67078cac9a04b2b680727dc093b307a5b069c4311cdeb781db576c945abaa2",
+      "requires": {
+        "capabilities": [
+          "desktop.openURI",
+          "desktop.launch"
+        ],
+        "platforms": [
+          "darwin",
+          "windows",
+          "linux"
+        ]
+      }
+    }
+  ]
+}

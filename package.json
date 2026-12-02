@@ -1,0 +1,14 @@
+{
+  "name": "manggo-plugin-ai-chat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun package.mjs",
+    "package": "bun package.mjs"
+  },
+  "packageManager": "bun@1.4.3",
+  "devDependencies": {
+    "fflate": "0.8.3"
+  }
+}
